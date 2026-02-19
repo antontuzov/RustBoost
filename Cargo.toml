@@ -1,0 +1,19 @@
+[package]
+name = "rustboost"
+version = "0.1.0"
+edition = "2021"
+authors = ["Qoder <qoder@example.com>"]
+description = "A native Rust GBDT library replicating CatBoost's core functionality"
+license = "MIT"
+
+[dependencies]
+rayon = "1.7"
+serde = { version = "1.0", features = ["derive"] }
+pyo3 = { version = "0.20", features = ["extension-module"] }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "performance"
+harness = false
