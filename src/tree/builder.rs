@@ -4,9 +4,8 @@
 use serde::{Deserialize, Serialize};
 use rayon::prelude::*;
 use crate::utils::math::{compute_squared_error_gradients, compute_logistic_gradients};
-use crate::data::{Dataset, Quantization, QuantizedFeature, CategoricalFeature, CategoricalProcessor};
+use crate::data::{Dataset, QuantizedFeature};
 use crate::gbdt::objectives::{ObjectiveType, ObjectiveFunction, RmseObjective, LogLossObjective};
-use crate::tree::node::TreeNode;
 use super::ObliviousTree;
 
 /// Tree builder that constructs oblivious decision trees
@@ -189,7 +188,7 @@ impl TreeBuilder {
         quantized_feature: &QuantizedFeature,
         gradients: &[f32],
         hessians: &[f32],
-        node_indices: &[usize],
+        _node_indices: &[usize],
     ) -> (f32, f32) {
         let mut best_threshold = 0.0;
         let mut best_gain = f32::NEG_INFINITY;
@@ -219,7 +218,7 @@ impl TreeBuilder {
     fn calculate_split_gain(
         &self,
         dataset: &Dataset,
-        feature_values: &[u32],
+        _feature_values: &[u32],
         threshold: f32,
         gradients: &[f32],
         hessians: &[f32],

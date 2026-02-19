@@ -57,13 +57,13 @@ impl GbdtModel {
 
         // Handle categorical features with Ordered Target Statistics
         let mut encoded_categorical_features = Vec::new();
-        let mut categorical_processor: Option<CategoricalProcessor> = None;
+        let _categorical_processor: Option<CategoricalProcessor> = None;
 
         if !dataset.categorical_features.is_empty() {
             let processor = CategoricalProcessor::new_default();
             
             // Create a random permutation for ordered statistics to prevent target leakage
-            let mut permutation: Vec<usize> = (0..dataset.n_samples).collect();
+            let permutation: Vec<usize> = (0..dataset.n_samples).collect();
             // For simplicity, we'll use the identity permutation here
             // In practice, you'd want to shuffle this
             
@@ -217,7 +217,7 @@ impl GbdtModel {
         // Encode categorical features using learned encodings (in a real implementation)
         // For now, we'll just use default values
         let mut all_features = continuous_features.to_vec();
-        for cat_feature in categorical_features {
+        for _cat_feature in categorical_features {
             for _ in 0..n_samples {
                 all_features.push(0.0); // Default value for categorical features
             }

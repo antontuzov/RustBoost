@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Specifies the type of objective function to use
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub enum ObjectiveType {
     /// Root Mean Square Error objective
     RMSE,
